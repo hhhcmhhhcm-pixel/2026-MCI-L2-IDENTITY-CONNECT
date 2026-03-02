@@ -10,7 +10,7 @@ export function dashboardPage(lang: string): string {
   const zh = t.zh
   const connects = getConnects(zh)
 
-  const roleLabels: Record<string, string> = { shared: zh ? '共用' : 'Shared', borrower: zh ? '融资方' : 'Borrower', investor: zh ? '投资方' : 'Investor', collaborative: zh ? '协同' : 'Collaborative' }
+  const roleLabels: Record<string, string> = { shared: zh ? '共用' : 'Shared', borrower: zh ? '发起方' : 'Originator', investor: zh ? '参与方' : 'Participant', collaborative: zh ? '协同' : 'Collaborative' }
   const roleColors: Record<string, string> = { shared: '#5DC4B3', borrower: '#F59E0B', investor: '#6366F1', collaborative: '#8B5CF6' }
 
   // 9-connect grid HTML
@@ -160,12 +160,12 @@ export function dashboardPage(lang: string): string {
       <div class="timeline-list" id="timeline-list"></div>
     </div>
 
-    <!-- ===== Identity Roles ===== -->
+    <!-- ===== My Capabilities ===== -->
     <div class="reveal stagger-4">
       <div class="section-heading">
         <div class="section-icon" style="background:linear-gradient(135deg,#c7d2fe,#6366F1);"><i class="fas fa-fingerprint" style="font-size:13px;color:#fff;"></i></div>
         <h2 class="section-title">${t.cmd.roleSection}</h2>
-        <span style="font-size:11px;color:var(--text-quaternary);margin-left:auto;">${zh ? '角色 = 门票' : 'Role = Ticket'}</span>
+        <span style="font-size:11px;color:var(--text-quaternary);margin-left:auto;">${zh ? '解锁 = 开通能力' : 'Unlock = Enable capability'}</span>
       </div>
       <div class="roles-grid" id="role-cards"></div>
     </div>
@@ -201,9 +201,9 @@ export function dashboardPage(lang: string): string {
   var STATUS_MAP={draft:tt('草稿','Draft'),pending:tt('审核中','Pending'),live:tt('招募中','Live'),closed:tt('已关闭','Closed'),matched:tt('已匹配','Matched')};
   var STATUS_COLOR={draft:'#86868b',pending:'#3D8F83',live:'#34c759',closed:'#86868b',matched:'#6366F1'};
   var ROLES={
-    initiator:{name:tt('发起角色','Originator'),icon:'fa-rocket',desc:tt('发起投资机会，上传经营数据','Originate deals'),tagColor:'#3D8F83',tagBg:'rgba(61,143,131,0.08)'},
-    participant:{name:tt('参与角色','Participant'),icon:'fa-search-dollar',desc:tt('浏览、筛选和参与投资机会','Browse deals'),tagColor:'#32ade6',tagBg:'rgba(50,173,230,0.08)'},
-    organization:{name:tt('机构身份','Institution'),icon:'fa-building',desc:tt('以机构身份管理投融资','Manage as institution'),tagColor:'#6366F1',tagBg:'rgba(99,102,241,0.08)'}
+    initiator:{name:tt('发起方','Originator'),icon:'fa-rocket',desc:tt('可发起融资机会，上传经营数据','Originate deals'),tagColor:'#3D8F83',tagBg:'rgba(61,143,131,0.08)'},
+    participant:{name:tt('参与方','Participant'),icon:'fa-search-dollar',desc:tt('可浏览、筛选和参与投资机会','Browse deals'),tagColor:'#32ade6',tagBg:'rgba(50,173,230,0.08)'},
+    organization:{name:tt('机构','Institution'),icon:'fa-building',desc:tt('以机构名义管理投融资机会','Manage as institution'),tagColor:'#6366F1',tagBg:'rgba(99,102,241,0.08)'}
   };
   // Stage-to-connect mapping for SSO jump
   var STAGE_CONNECT={originate:'application',assess:'assess',risk:'risk',deal:'opportunity',terms:'terms',contract:'contract',settlement:'settlement',performance:'performance'};
@@ -229,7 +229,7 @@ export function dashboardPage(lang: string): string {
   function renderProfileTags(user){
     var c=document.getElementById('profile-role-tags');if(!c)return;
     var tags=user.identities.map(function(i){var m=ROLES[i.role];return '<span class="profile-tag" style="background:'+m.tagBg+';color:'+m.tagColor+';border:1px solid '+m.tagColor+'22;"><i class="fas '+m.icon+'" style="font-size:9px;"></i>'+m.name+'</span>';});
-    if(!tags.length)tags=['<span class="profile-tag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.08);"><i class="fas fa-lock" style="font-size:9px;"></i>'+tt('暂无角色','No roles')+'</span>'];
+    if(!tags.length)tags=['<span class="profile-tag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.08);"><i class="fas fa-lock" style="font-size:9px;"></i>'+tt('暂未解锁','No capabilities')+'</span>'];
     c.innerHTML=tags.join('');
   }
 
@@ -265,10 +265,10 @@ export function dashboardPage(lang: string): string {
       actions.push({icon:'fa-filter',color:'#6366F1',bg:'rgba(99,102,241,0.08)',title:tt('搭建AI筛子','Build AI Sieve'),desc:tt('去评估通自定义标准','Custom criteria'),click:"clickConnect('assess','评估通','"+CONNECT_URLS.assess+"')"});
     }
     if(!hasInit&&!hasPart){
-      actions.push({icon:'fa-lock-open',color:'#5DC4B3',bg:'rgba(93,196,179,0.08)',title:tt('解锁发起角色','Unlock Originator'),desc:tt('解锁后可发起融资','Unlock to originate'),click:"unlockRole('initiator')"});
-      actions.push({icon:'fa-lock-open',color:'#32ade6',bg:'rgba(50,173,230,0.08)',title:tt('解锁参与角色','Unlock Participant'),desc:tt('解锁后可浏览机会','Unlock to browse'),click:"unlockRole('participant')"});
+      actions.push({icon:'fa-lock-open',color:'#5DC4B3',bg:'rgba(93,196,179,0.08)',title:tt('解锁发起机会','Unlock Originating'),desc:tt('解锁后可发起融资机会','Unlock to originate deals'),click:"unlockRole('initiator')"});
+      actions.push({icon:'fa-lock-open',color:'#32ade6',bg:'rgba(50,173,230,0.08)',title:tt('解锁参与机会','Unlock Participating'),desc:tt('解锁后可浏览和参与机会','Unlock to browse deals'),click:"unlockRole('participant')"});
     }
-    actions.push({icon:'fa-plus-circle',color:'#6366F1',bg:'rgba(99,102,241,0.08)',title:tt('认证机构身份','Verify Org'),desc:tt('以机构名义管理机会','Manage as institution'),click:"window.location.href='/entity-verify'+(LANG==='en'?'?lang=en':'')"});
+    actions.push({icon:'fa-plus-circle',color:'#6366F1',bg:'rgba(99,102,241,0.08)',title:tt('认证机构','Verify Org'),desc:tt('以机构名义管理机会','Manage deals as institution'),click:"window.location.href='/entity-verify'+(LANG==='en'?'?lang=en':'')"});
     c.innerHTML=actions.map(function(a){return '<div class="quick-action-card" onclick="'+a.click+'"><div class="qa-icon" style="background:'+a.bg+';"><i class="fas '+a.icon+'" style="font-size:18px;color:'+a.color+';"></i></div><div class="qa-text"><div class="qa-title">'+a.title+'</div><div class="qa-desc">'+a.desc+'</div></div><i class="fas fa-chevron-right qa-arrow"></i></div>';}).join('');
   }
 
@@ -401,7 +401,7 @@ export function dashboardPage(lang: string): string {
 
   function renderEntities(user){
     var c=document.getElementById('entity-list');var lq=LANG==='en'?'?lang=en':'';
-    if(!user.entities||!user.entities.length){c.innerHTML='<div class="card" style="padding:40px;text-align:center;"><i class="fas fa-building" style="font-size:24px;color:var(--text-quaternary);margin-bottom:12px;display:block;"></i><p style="font-size:13px;color:var(--text-secondary);font-weight:600;">'+tt('暂无已认证主体','No verified entities')+'</p><p style="font-size:11px;color:var(--text-quaternary);margin-top:4px;margin-bottom:16px;">'+tt('认证主体后可发起融资','Verify to originate')+'</p><a href="/entity-verify'+lq+'" class="btn-primary" style="padding:10px 20px;font-size:13px;display:inline-flex;"><i class="fas fa-plus-circle" style="font-size:11px;"></i>'+tt('认证新主体','Verify Entity')+'</a></div>';return}
+    if(!user.entities||!user.entities.length){c.innerHTML='<div class="card" style="padding:40px;text-align:center;"><i class="fas fa-building" style="font-size:24px;color:var(--text-quaternary);margin-bottom:12px;display:block;"></i><p style="font-size:13px;color:var(--text-secondary);font-weight:600;">'+tt('暂无已认证主体','No verified entities')+'</p><p style="font-size:11px;color:var(--text-quaternary);margin-top:4px;margin-bottom:16px;">'+tt('认证后可发起和管理机会','Verify to manage deals')+'</p><a href="/entity-verify'+lq+'" class="btn-primary" style="padding:10px 20px;font-size:13px;display:inline-flex;"><i class="fas fa-plus-circle" style="font-size:11px;"></i>'+tt('认证新主体','Verify Entity')+'</a></div>';return}
     c.innerHTML=user.entities.map(function(e){
       var rd=allDeals.filter(function(d){return d.entityName===e.entityName});var lc=rd.filter(function(d){return d.status==='live'}).length;
       return '<div class="entity-card-v2"><div class="entity-card-left"><div class="entity-card-icon"><i class="fas fa-store" style="font-size:16px;color:#6366f1;"></i><span class="entity-verified-badge"><i class="fas fa-check" style="font-size:7px;color:#fff;"></i></span></div><div class="entity-card-info"><div class="entity-card-name">'+e.entityName+'</div><div class="entity-card-meta"><span><i class="fas fa-user-tag" style="margin-right:3px;font-size:9px;"></i>'+e.role+'</span><span class="entity-meta-dot"></span><span>'+e.verifiedAt+'</span></div><div class="entity-card-tags">'+(rd.length>0?'<span class="entity-mini-tag"><i class="fas fa-briefcase" style="font-size:8px;"></i>'+rd.length+tt(' 个机会',' deals')+'</span>':'')+(lc>0?'<span class="entity-mini-tag entity-mini-tag-live"><i class="fas fa-signal" style="font-size:8px;"></i>'+lc+tt(' 招募中',' live')+'</span>':'')+'<span class="entity-mini-tag entity-mini-tag-verified"><i class="fas fa-shield-alt" style="font-size:8px;"></i>'+tt('已认证','Verified')+'</span></div></div></div><button class="entity-enter-btn" onclick="showToast(&quot;'+tt('协作空间开发中','Workspace coming soon')+'&quot;,&quot;info&quot;)"><i class="fas fa-arrow-right" style="font-size:11px;"></i></button></div>';
@@ -430,14 +430,14 @@ export function dashboardPage(lang: string): string {
 
   async function unlockRole(role){
     var r=await api('/api/user/unlock',{method:'POST',body:JSON.stringify({role:role})});
-    if(r.success){var u=getUser();u.identities.push(r.identity);localStorage.setItem('ic_user',JSON.stringify(u));showToast(tt('角色解锁成功','Role unlocked!'),'success');renderProfileTags(u);renderStats(u);renderQuickActions(u);renderRoles(u);updateConnects(u);}
+    if(r.success){var u=getUser();u.identities.push(r.identity);localStorage.setItem('ic_user',JSON.stringify(u));showToast(tt('解锁成功，已开通新能力','Capability unlocked!'),'success');renderProfileTags(u);renderStats(u);renderQuickActions(u);renderRoles(u);updateConnects(u);}
     else showToast(r.message,'error');
   }
 
   function clickConnect(id,name,url){
     if(id==='identity'){showToast(tt('你已在身份通','You are in Identity Connect'),'info');return}
     var el=document.querySelector('[data-id="'+id+'"]');
-    if(el&&el.classList.contains('disabled')){showToast(tt('需先解锁对应角色','Unlock required role first'),'error');return}
+    if(el&&el.classList.contains('disabled')){showToast(tt('需先解锁对应能力','Unlock required capability first'),'error');return}
     // V12.1 真正的SSO跳转
     if(url){
       showToast(tt('正在通过 SSO 跳转到'+name+'...','SSO redirect to '+name+'...'),'info');

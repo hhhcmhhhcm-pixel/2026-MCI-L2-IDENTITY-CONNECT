@@ -156,15 +156,15 @@ export const users: User[] = [
 export const demoNotifications: Notification[] = [
   { id: 'n-001', type: 'deal', title: 'ABC餐饮连锁进入参与阶段', desc: '投资者可在参与通确认投资意向', time: '2小时前', read: false, icon: 'fa-handshake', color: '#10B981' },
   { id: 'n-002', type: 'system', title: '评估通AI筛子已更新', desc: '茶百道加盟项目正在进行AI量化评估', time: '5小时前', read: false, icon: 'fa-robot', color: '#6366F1' },
-  { id: 'n-003', type: 'role', title: '参与角色已解锁', desc: '你已成功解锁参与角色，可浏览投资机会', time: '1天前', read: true, icon: 'fa-unlock', color: '#5DC4B3' },
-  { id: 'n-004', type: 'entity', title: 'ABC餐饮连锁认证通过', desc: '法人代表身份已验证，可管理公司下的投资机会', time: '3天前', read: true, icon: 'fa-building', color: '#F59E0B' },
+  { id: 'n-003', type: 'role', title: '参与机会能力已解锁', desc: '你已成功解锁参与方能力，可浏览和参与投资机会', time: '1天前', read: true, icon: 'fa-unlock', color: '#5DC4B3' },
+  { id: 'n-004', type: 'entity', title: 'ABC餐饮连锁认证通过', desc: '法人代表已验证，可管理公司下的融资和投资机会', time: '3天前', read: true, icon: 'fa-building', color: '#F59E0B' },
   { id: 'n-005', type: 'security', title: '新设备登录提醒', desc: '你的账号在 Chrome/MacOS 上登录成功', time: '5天前', read: true, icon: 'fa-shield-alt', color: '#EF4444' },
 ]
 
 // Demo security logs
 export const demoSecurityLogs: SecurityLog[] = [
   { id: 's-001', action: '登录成功', detail: 'Chrome · MacOS · 深圳', time: '2026-03-02 09:15', ip: '120.231.***.**', icon: 'fa-sign-in-alt', color: '#34c759' },
-  { id: 's-002', action: '解锁角色', detail: '解锁了参与角色', time: '2026-02-28 14:30', ip: '120.231.***.**', icon: 'fa-unlock', color: '#5DC4B3' },
+  { id: 's-002', action: '解锁能力', detail: '解锁了参与机会能力', time: '2026-02-28 14:30', ip: '120.231.***.**', icon: 'fa-unlock', color: '#5DC4B3' },
   { id: 's-003', action: '主体认证', detail: 'ABC餐饮连锁 · 法人代表', time: '2026-02-25 11:00', ip: '120.231.***.**', icon: 'fa-building', color: '#6366F1' },
   { id: 's-004', action: '密码修改', detail: '密码已成功修改', time: '2026-02-20 16:45', ip: '120.231.***.**', icon: 'fa-key', color: '#F59E0B' },
   { id: 's-005', action: '登录成功', detail: 'Safari · iOS · 广州', time: '2026-02-18 08:22', ip: '183.56.***.**', icon: 'fa-sign-in-alt', color: '#34c759' },
@@ -188,7 +188,7 @@ export function getParticipatedDeals(userId: string) { return deals.filter(d => 
 export function getConnects(zh: boolean) {
   const baseUrl = 'https://microconnect.com'
   return [
-    { id: 'identity', name: zh ? '身份通' : 'Identity', char: '身', color: '#5DC4B3', icon: 'fa-id-card', requires: [] as string[], status: 'live' as const, desc: zh ? '统一入口 · 角色管理' : 'Unified entry', role: 'shared' as const, externalUrl: '' },
+    { id: 'identity', name: zh ? '身份通' : 'Identity', char: '身', color: '#5DC4B3', icon: 'fa-id-card', requires: [] as string[], status: 'live' as const, desc: zh ? '统一入口 · 能力管理' : 'Unified entry', role: 'shared' as const, externalUrl: '' },
     { id: 'application', name: zh ? '发起通' : 'Originate', char: '发', color: '#F59E0B', icon: 'fa-upload', requires: ['initiator'], status: 'beta' as const, desc: zh ? 'AI打包 · 发起机会' : 'AI packaging', role: 'borrower' as const, externalUrl: `${baseUrl}/application` },
     { id: 'assess', name: zh ? '评估通' : 'Assess', char: '评', color: '#6366F1', icon: 'fa-filter', requires: ['participant'], status: 'beta' as const, desc: zh ? '自建AI筛子' : 'AI sieves', role: 'investor' as const, externalUrl: `${baseUrl}/assess` },
     { id: 'risk', name: zh ? '风控通' : 'Risk', char: '风', color: '#EF4444', icon: 'fa-shield-alt', requires: ['participant'], status: 'live' as const, desc: zh ? '风控 · 验真' : 'Risk · Verify', role: 'investor' as const, externalUrl: `${baseUrl}/risk` },
@@ -251,7 +251,7 @@ export function T(lang: string) {
       pipeline: zh ? '项目管线' : 'Pipeline',
       activity: zh ? '最近动态' : 'Recent Activity',
       quickActions: zh ? '快捷操作' : 'Quick Actions',
-      roleSection: zh ? '身份角色' : 'Identity Roles',
+      roleSection: zh ? '我的能力' : 'My Capabilities',
       entitySection: zh ? '认证主体' : 'Verified Entities',
       noEntities: zh ? '暂无认证主体' : 'No verified entities',
       addEntity: zh ? '+ 认证新主体' : '+ Verify Entity',
@@ -267,16 +267,16 @@ export function T(lang: string) {
       completedDeals: zh ? '已完成' : 'Completed',
     },
     roles: {
-      initiator: { name: zh ? '发起角色' : 'Originator', desc: zh ? '发起投资机会，上传经营数据' : 'Originate deals, upload data', icon: 'fa-rocket', color: '#3D8F83' },
-      participant: { name: zh ? '参与角色' : 'Participant', desc: zh ? '浏览、筛选和参与投资机会' : 'Browse and participate in deals', icon: 'fa-search-dollar', color: '#32ade6' },
-      organization: { name: zh ? '机构身份' : 'Institution', desc: zh ? '以机构身份管理投融资' : 'Manage as institution', icon: 'fa-building', color: '#6366F1' },
+      initiator: { name: zh ? '发起方' : 'Originator', desc: zh ? '可发起融资机会，上传经营数据' : 'Originate deals, upload data', icon: 'fa-rocket', color: '#3D8F83' },
+      participant: { name: zh ? '参与方' : 'Participant', desc: zh ? '可浏览、筛选和参与投资机会' : 'Browse and participate in deals', icon: 'fa-search-dollar', color: '#32ade6' },
+      organization: { name: zh ? '机构' : 'Institution', desc: zh ? '以机构名义管理投融资机会' : 'Manage deals as institution', icon: 'fa-building', color: '#6366F1' },
     },
     entity: {
-      title: zh ? '认证机构身份' : 'Verify Org Role',
-      subtitle: zh ? '认证你在机构中的身份，通过后可管理机会' : 'Verify your institutional role to manage deals',
+      title: zh ? '认证机构' : 'Verify Organization',
+      subtitle: zh ? '认证你的机构信息，通过后可以机构名义发起和参与机会' : 'Verify your organization to originate and participate in deals',
       companyName: zh ? '公司/项目名称' : 'Company Name',
       creditCode: zh ? '统一社会信用代码' : 'Credit Code',
-      yourRole: zh ? '你的角色' : 'Your Role',
+      yourRole: zh ? '你的职位' : 'Your Position',
       submit: zh ? '提交认证' : 'Submit',
       backToDash: zh ? '返回操作台' : 'Back to Dashboard',
       roles: { legal: zh ? '法人代表' : 'Legal Rep', finance: zh ? '财务' : 'Finance', admin: zh ? '管理员' : 'Admin', other: zh ? '其他' : 'Other' }

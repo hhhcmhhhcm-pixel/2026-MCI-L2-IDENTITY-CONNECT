@@ -130,8 +130,8 @@ export function loginPage(lang: string): string {
           <p style="font-size:11px;color:rgba(255,255,255,0.22);line-height:1.8;">
             <i class="fas fa-flask" style="color:rgba(93,196,179,0.5);margin-right:5px;"></i>
             <strong style="color:rgba(255,255,255,0.35);">Demo</strong>&nbsp;
-            ${zh ? '融资方: 13800001234 / 验证码 123456' : 'Borrower: 13800001234 / Code 123456'}
-            <br><span style="margin-left:22px;">${zh ? '投资方: investor@fund.com / 密码 demo123' : 'Investor: investor@fund.com / Pass demo123'}</span>
+            ${zh ? '发起方: 13800001234 / 验证码 123456' : 'Originator: 13800001234 / Code 123456'}
+            <br><span style="margin-left:22px;">${zh ? '参与方: investor@fund.com / 密码 demo123' : 'Participant: investor@fund.com / Pass demo123'}</span>
           </p>
         </div>
 

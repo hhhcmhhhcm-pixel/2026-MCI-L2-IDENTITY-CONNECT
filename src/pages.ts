@@ -79,7 +79,7 @@ export function settingsPage(lang: string): string {
               <span class="settings-row-value" id="s-created">—</span>
             </div>
             <div class="settings-row">
-              <div><div class="settings-row-label">${zh ? '已解锁角色' : 'Roles'}</div></div>
+              <div><div class="settings-row-label">${zh ? '已开通能力' : 'Capabilities'}</div></div>
               <div id="s-roles" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
             </div>
             <div class="settings-row">
@@ -182,7 +182,7 @@ export function settingsPage(lang: string): string {
     document.getElementById('s-phone').textContent=u.phone||'${zh ? '未绑定' : 'Not bound'}';
     document.getElementById('s-email').textContent=u.email||'${zh ? '未绑定' : 'Not bound'}';
     document.getElementById('s-created').textContent=u.createdAt||'—';
-    var ROLES={initiator:{name:'${zh ? '发起' : 'Originator'}',color:'#3D8F83'},participant:{name:'${zh ? '参与' : 'Participant'}',color:'#32ade6'},organization:{name:'${zh ? '机构' : 'Institution'}',color:'#6366F1'}};
+    var ROLES={initiator:{name:'${zh ? '发起方' : 'Originator'}',color:'#3D8F83'},participant:{name:'${zh ? '参与方' : 'Participant'}',color:'#32ade6'},organization:{name:'${zh ? '机构' : 'Institution'}',color:'#6366F1'}};
     document.getElementById('s-roles').innerHTML=u.identities.map(function(i){var m=ROLES[i.role]||{name:i.role,color:'#999'};return '<span class="micro-badge" style="background:'+m.color+'12;color:'+m.color+';border:1px solid '+m.color+'20;">'+m.name+'</span>'}).join('')||('"${zh ? '暂无' : 'None'}"');
     document.getElementById('s-entities').textContent=u.entities.length>0?u.entities.map(function(e){return e.entityName}).join(', '):'${zh ? '暂无' : 'None'}';
   })();
