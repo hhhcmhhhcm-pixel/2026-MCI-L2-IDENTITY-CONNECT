@@ -5,3 +5,5 @@ dist/
 *.log
 .pm2/
 pids/
+MicroConnect_Product_Bible_V3.0.docx
+*.docx

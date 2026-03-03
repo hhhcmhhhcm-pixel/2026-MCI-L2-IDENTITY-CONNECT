@@ -1,92 +1,103 @@
-# 身份通 Identity Connect — V12.1 Premium Command Center
+# 身份通 Identity Connect — V12.1
 
-## Project Overview
-- **Name**: Identity Connect 身份通
-- **Goal**: 滴灌通9通产品的统一登录入口 + 主操作台 + 路由中枢
-- **Version**: V12.1 — Premium Command Center Edition
-- **Architecture**: Modular (core.ts + login.ts + dashboard.ts + pages.ts)
+> 滴灌通 9 通产品的统一登录入口 · 主操作台 · 路由中枢
 
-## URLs
-- **Production**: https://l2-identity-connect.pages.dev
-- **GitHub**: https://github.com/SamZheng-Design/L2-Identity-Connect (branch: v12)
+## Quick Start (本地部署)
 
-## V12.1 Upgrade Summary
+```bash
+# 1. 安装依赖
+npm install
 
-### Login Page (/)
-- 9通环形轨道动画 — 9个产品节点围绕身份通Logo旋转
-- 信任徽章 — SSO / E2E加密 / RBAC / 合规审计
-- 融资方/投资方 双Demo标识
-- 品牌视觉全面升级
+# 2. 构建
+npm run build
 
-### Command Center (/dashboard)
-- **可交互Pipeline** — 点击任意阶段节点，通过SSO跳转到对应通
-- **Deal详情弹窗** — 点击项目卡片，弹窗展示详情+进度+下一步
-- **Activity Timeline** — 从全部Deal Pipeline提取最近动态
-- **Pipeline过滤器** — 全部/进行中/已完成 Tab筛选
-- **进度条** — 每个Deal底部渐变进度条
-- **Connect计数** — 九通卡片显示涉及Deal数量
-- **总金额统计** — Stats区域新增总金额指标
-- **Navbar升级** — 通知铃铛(红点)+设置入口
+# 3. 本地运行
+npx wrangler pages dev dist --port 3000
 
-### Account Settings (/settings)
-- 个人信息管理
-- 安全设置（密码修改/2FA开关/登录提醒）
-- 通知偏好（项目动态/系统通知/邮件通知）
-- 安全日志（登录记录/操作记录）
+# 4. 打开浏览器
+open http://localhost:3000
+```
 
-### Notification Center (/notifications)
-- 5种通知类型（deal/system/role/entity/security）
-- 未读/全部 筛选
-- 一键全部已读
+## Demo 账号
 
-### Entity Verify (/entity-verify)
-- 统一设计语言
-- 返回操作台导航
-
-### Cross-Connect SSO
-- 每个通配置 externalUrl
-- 点击跳转前先获取SSO Token
-- 带参跳转 `?sso=<token>`
-
-## Demo Accounts
-| 角色 | 账号 | 凭证 |
+| 类型 | 账号 | 凭证 |
 |------|------|------|
-| 融资方 | 13800001234 | 验证码 123456 |
-| 投资方 | investor@fund.com | 密码 demo123 |
+| 发起方 | 13800001234 | 验证码 123456 |
+| 参与方 | investor@fund.com | 密码 demo123 |
 
-## Tech Stack
-- Hono + TypeScript on Cloudflare Pages
-- Vite build, Wrangler dev/deploy
-- CDN: Tailwind-free (custom CSS), FontAwesome, Google Fonts
-- Design System: Product Bible V3.0 compliant
+## 页面路由
 
-## File Structure
-```
-src/
-├── index.tsx     — Entry point, API routes, page routing
-├── core.ts       — JWT, data models, demo data, i18n, shared components
-├── login.ts      — Login page with orbit ring animation
-├── dashboard.ts  — Command Center with pipeline, timeline, modal
-└── pages.ts      — Settings, Notifications, Entity Verify
-public/static/
-├── style.css     — V12.1 Premium Design System
-└── favicon.svg   — Brand icon
-```
+| 路径 | 说明 |
+|------|------|
+| `/` | 登录页 — 9通环形轨道动画 + 信任徽章 |
+| `/dashboard` | 主操作台 — Pipeline + Timeline + Deal弹窗 |
+| `/settings` | 账户设置 — 个人信息 / 安全 / 通知偏好 / 安全日志 |
+| `/notifications` | 通知中心 — 5种通知类型 / 未读筛选 / 一键已读 |
+| `/entity-verify` | 机构认证 — 公司信息 + 职位 + 证明材料 |
 
 ## API Endpoints
+
 | Method | Path | Description |
 |--------|------|-------------|
-| POST | /api/auth/verify-code | Send verification code |
-| POST | /api/auth/register | Register new user |
-| POST | /api/auth/login | Login |
-| POST | /api/auth/sso-token | Generate SSO token for cross-connect |
-| GET | /api/user/profile | Get user profile |
-| POST | /api/user/unlock | Unlock identity role |
-| POST | /api/entity/verify | Verify entity/org role |
-| GET | /api/deals/all | Get all related deals with pipeline |
+| POST | `/api/auth/verify-code` | 发送验证码 |
+| POST | `/api/auth/register` | 注册新用户 |
+| POST | `/api/auth/login` | 登录 |
+| POST | `/api/auth/sso-token` | 生成跨通 SSO Token |
+| GET | `/api/user/profile` | 获取用户信息 |
+| POST | `/api/user/unlock` | 解锁能力（发起方/参与方/机构） |
+| POST | `/api/entity/verify` | 认证机构 |
+| GET | `/api/deals/initiated` | 获取已发起的机会 |
+| GET | `/api/deals/participated` | 获取已参与的机会 |
+| GET | `/api/deals/all` | 获取全部关联机会 + Pipeline |
 
-## Deployment
-- **Platform**: Cloudflare Pages
-- **Project**: l2-identity-connect
-- **Status**: Active
-- **Last Updated**: 2026-03-02
+## 项目结构
+
+```
+├── src/
+│   ├── index.tsx       # 入口：API路由 + 页面路由
+│   ├── core.ts         # JWT · 数据模型 · Demo数据 · i18n · 共享组件
+│   ├── login.ts        # 登录页（环形轨道动画）
+│   ├── dashboard.ts    # 主操作台（Pipeline · Timeline · Modal）
+│   └── pages.ts        # 账户设置 · 通知中心 · 机构认证
+├── public/static/
+│   ├── style.css       # V12.1 设计系统（CSS变量 · 动画 · 响应式）
+│   └── favicon.svg     # 品牌图标
+├── ecosystem.config.cjs # PM2 配置（开发用）
+├── wrangler.jsonc      # Cloudflare Pages 配置
+├── vite.config.ts      # Vite 构建配置
+├── tsconfig.json       # TypeScript 配置
+└── package.json        # 依赖与脚本
+```
+
+## 核心概念
+
+- **发起方** — 可发起融资机会，上传经营数据（对应发起通）
+- **参与方** — 可浏览、筛选和参与投资机会（对应参与通）
+- **机构** — 以机构名义管理投融资机会
+- **Pipeline** — 8阶段全生命周期：发起 → 评估 → 风控 → 参与 → 条款 → 合约 → 结算 → 履约
+- **SSO** — 点击九通产品卡片，自动获取 Token 后跳转到对应通
+
+## 技术栈
+
+- **Hono** + TypeScript (Cloudflare Pages)
+- **Vite** 构建 + **Wrangler** 开发/部署
+- **CSS** 自定义设计系统（无 Tailwind 依赖）
+- **FontAwesome** 图标 + **Google Fonts** 字体
+- **i18n** 中英双语支持（`?lang=en`）
+
+## 部署到 Cloudflare Pages
+
+```bash
+# 构建并部署
+npm run build
+npx wrangler pages deploy dist --project-name your-project-name
+```
+
+## NPM Scripts
+
+```bash
+npm run build          # Vite 构建
+npm run dev            # Vite 开发服务器
+npm run dev:sandbox    # Wrangler 本地开发
+npm run deploy         # 构建 + 部署到 Cloudflare
+```
